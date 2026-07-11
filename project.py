@@ -1,3 +1,4 @@
+import json
 import sys
 def main():
     #call the tracker
@@ -11,7 +12,8 @@ def main():
                      "3. update_application\n"
                      "4. delete_application\n"
                      "5. view_application\n"
-                     "6. Exit\n"
+                     "6. save_application\n"
+                     "7. Exit\n"
                      "Your choice: ")
         if what == '1':
             tracker.add_application()
@@ -24,6 +26,8 @@ def main():
         elif what == '5':
             tracker.view_application()
         elif what == '6':
+            tracker.save_application()
+        elif what == '7':
             print("GOODBYE!!👋")
             break
         else:
@@ -52,6 +56,15 @@ class Application:
                 f"job_link : {self.job_link}, "
                 f"notes : {self.notes} ")
 
+    def Dictionary(self):
+        return {"Company" :self.company,
+                "Position" : self.position,
+                "Status" : self.status,
+                "Date_applied" : self.date_applied,
+                "Deadline" : self.deadline,
+                "location" : self.location,
+                "job_link" : self.job_link,
+                "notes" : self.notes}
 
 
 class Tracker:
@@ -74,6 +87,7 @@ class Tracker:
 
         app = Application(a,b,c,d,e,f,g,h)
         self.applications.append(app)
+
 
     def view_application(self):
         if self.applications == []:
@@ -128,7 +142,11 @@ class Tracker:
             if delete == application.company:
                 self.applications.remove(application)
     def save_application(self):
-        ...
+        Application = []
+        for application in self.applications:
+            Application.append(application.Dictionary())
+        with open("Application.json","w") as storage:
+            json.dump(Application, storage ,indent = 4)
 
 
 if __name__=="__main__":
