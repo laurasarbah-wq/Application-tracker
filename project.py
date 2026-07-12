@@ -1,5 +1,6 @@
 import json
-import sys
+import validators
+import datetime
 def main():
     #call the tracker
     tracker = input("what tracker do you want? ")
@@ -13,7 +14,8 @@ def main():
                      "4. delete_application\n"
                      "5. view_application\n"
                      "6. save_application\n"
-                     "7. Exit\n"
+                     "7. saved_applications\n"
+                     "8. Exit\n"
                      "Your choice: ")
         if what == '1':
             tracker.add_application()
@@ -28,6 +30,8 @@ def main():
         elif what == '6':
             tracker.save_application()
         elif what == '7':
+            tracker.saved_application()
+        elif what == '8':
             print("GOODBYE!!👋")
             break
         else:
@@ -79,10 +83,33 @@ class Tracker:
         a = input("Company: ")
         b = input("Position: ")
         c = input("Status: ")
-        d = input("Date_applied: ")
-        e = input("Deadline: ")
+        d = input("Date_applied(yyyy-mm-dd): ")
+        while True:
+            try:
+               year, month, day = d.split("-")
+               if datetime.date(int(year), int(month), int(day)):
+                 break
+               else:
+                d = input("Date_applied(yyyy-mm-dd): ")
+            except ValueError:
+                d = input("Date_applied(yyyy-mm-dd): ")
+        e = input("Deadline(yyyy-mm-dd): ")
+        while True:
+            try:
+               year, month, day = e.split("-")
+               if datetime.date(int(year), int(month), int(day)):
+                 break
+               else:
+                e = input("Deadline(yyyy-mm-dd): ")
+            except ValueError:
+                d = input("Date_applied(yyyy-mm-dd): ")
         f = input("location: ")
         g = input("job_link: ")
+        while True:
+            if validators.url(g):
+               break
+            else:
+                g = input("job_link: ")
         h = input("notes: ")
 
         app = Application(a,b,c,d,e,f,g,h)
@@ -147,6 +174,8 @@ class Tracker:
             Application.append(application.Dictionary())
         with open("Application.json","w") as storage:
             json.dump(Application, storage ,indent = 4)
+
+
 
 
 if __name__=="__main__":
