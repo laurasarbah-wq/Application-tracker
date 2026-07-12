@@ -125,14 +125,20 @@ class Tracker:
 
 
     def search_application(self):
-        pany = input("Company name: ")
-        for application in self.applications:
-            if pany == application.company:
+        if self.applications == []:
+            print("No applications started")
+        else:
+            pany = input("Company name: ")
+            for application in self.applications:
+              if pany == application.company:
                 print(application)
 
     def update_application(self):
-        update = input("What's the Company name of the application you want to update? ")
-        title = input("What do you want to change(by number prefix)? \n"
+        if self.applications == []:
+            print("No applications started")
+        else:
+          update = input("What's the Company name of the application you want to update? ")
+          title = input("What do you want to change(by number prefix)? \n"
                       "1. Company\n"
                       "2. Position\n"
                       "3. Status\n"
@@ -142,8 +148,8 @@ class Tracker:
                       "7. job_link\n"
                       "8. notes\n"
                       "Choose: ")
-        change = input("New info: ")
-        for application in self.applications:
+          change = input("New info: ")
+          for application in self.applications:
             if update == application.company:
                if title == "1":
                   application.company = change
@@ -164,16 +170,22 @@ class Tracker:
             print(self.applications)
 
     def delete_application(self):
-        delete = input("What's the Company name of the application you want to delete? ")
-        for application in self.applications:
-            if delete == application.company:
+        if self.applications == []:
+            print("No applications started")
+        else:
+            delete = input("What's the Company name of the application you want to delete? ")
+            for application in self.applications:
+              if delete == application.company:
                 self.applications.remove(application)
     def save_application(self):
-        Application = []
-        for application in self.applications:
-            Application.append(application.Dictionary())
-        with open("Application.json","w") as storage:
-            json.dump(Application, storage ,indent = 4)
+        if self.applications == []:
+            print("No applications started")
+        else:
+            Application = []
+            for application in self.applications:
+               Application.append(application.Dictionary())
+               with open("Application.json","w") as storage:
+                  json.dump(Application, storage ,indent = 4)
 
 
 
