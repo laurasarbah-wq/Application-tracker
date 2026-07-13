@@ -1,4 +1,6 @@
 import json
+from time import sleep
+
 import validators
 import datetime
 def main():
@@ -30,7 +32,7 @@ def main():
         elif what == '6':
             tracker.save_application()
         elif what == '7':
-            tracker.saved_application()
+            tracker.saved_applications()
         elif what == '8':
             print("GOODBYE!!👋")
             break
@@ -186,6 +188,18 @@ class Tracker:
                Application.append(application.Dictionary())
                with open("Application.json","w") as storage:
                   json.dump(Application, storage ,indent = 4)
+
+    def saved_applications(self):
+        with open("Application.json","r") as file:
+            data = json.load(file)
+        self.applications.clear()
+        for application in data:
+            saved = Application(application["Company"],application["Position"],
+            application["Status"],application["Date_applied"],application["Deadline"],
+            application["location"],application["job_link"],application["notes"])
+            self.applications.append(saved)
+
+
 
 
 
