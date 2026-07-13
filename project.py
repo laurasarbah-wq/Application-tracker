@@ -68,6 +68,8 @@ def main():
                print("-"*200)
         print("="*200)
     except FileNotFoundError:
+        print("NO APPLICATIONS ADDED")
+        print("-"*200)
         pass
     print("🗃️🗃️ MAIN MENU")
     print("-"*200)
@@ -285,17 +287,17 @@ class Tracker:
                            "3. Location\n"
                            "Choose:\n")
             if filter == "1":
-                value = input("Filter by: ")
+                value = input("Filter by: ").title().strip()
                 for application in self.applications:
                     if value == application.status:
                         print(application.company, application.status)
             elif filter == "2":
-                role = input("Role: ")
+                role = input("Role: ").title().strip()
                 for application in self.applications:
                   if role == application.position:
                         print(application.company, application.position)
             elif filter == "3":
-                location = input("Location: ")
+                location = input("Location: ").title().strip()
                 for application in self.applications:
                    if location==application.location:
                         print(application.company, application.location)
