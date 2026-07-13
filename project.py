@@ -2,6 +2,13 @@ import json
 import validators
 import datetime
 def main():
+    # application dashboard
+    print("="*200)
+    print(" "*65,"APPLICATION TRACKER")
+    print("DASHBOARD")
+    print("=" * 200)
+    print("📊OVERVIEW")
+    print("-" * 200)
 
     #call the tracker
     tracker = Tracker()
@@ -15,7 +22,8 @@ def main():
                      "5. View application\n"
                      "6. Save application\n"
                      "7. Saved applications\n"
-                     "8. Exit\n"
+                     "8. Sort\n"
+                     "9. Exit\n"
                      "Your choice: ")
         if what == '1':
             tracker.add_application()
@@ -32,6 +40,8 @@ def main():
         elif what == '7':
             tracker.saved_applications()
         elif what == '8':
+            tracker.sort_application()
+        elif what == '9':
             print("GOODBYE!!👋")
             break
         else:
@@ -190,6 +200,24 @@ class Tracker:
             application["Status"],application["Deadline"],application["location"],
             application["job_link"],application["notes"])
             self.applications.append(saved)
+
+    def sort_application(self):
+        if self. applications==[]:
+           print("No applications to sort")
+        else:
+           sort = input("Sort by:\n"
+                     "1.Deadline\n"
+                     "2.Status\n"
+                     "Choose: ")
+           for application in self.applications:
+              if sort == "1":
+                print(application.company,"->",application.deadline)
+              elif sort == "2":
+                print(application.company,"->", application.status)
+
+
+
+
 
 if __name__=="__main__":
     main()
