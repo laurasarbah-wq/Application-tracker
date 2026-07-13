@@ -2,17 +2,76 @@ import json
 import validators
 import datetime
 def main():
+    # call the tracker
+    tracker = Tracker()
+
     # application dashboard
     print("="*200)
     print(" "*65,"APPLICATION TRACKER")
     print("DASHBOARD")
     print("=" * 200)
-    print("📊OVERVIEW")
+    print("📊 OVERVIEW")
     print("-" * 200)
-
-    #call the tracker
-    tracker = Tracker()
-    #what does the user want to do
+    try:
+        tracker.saved_applications()
+        T = len(tracker.applications)
+        print(f'Total Applications : {T}\n')
+        na = 0
+        for application in tracker.applications:
+                if "Not Applied"== application.status:
+                    na+=1
+        print(f'Not Applied        : {na}')
+        a = 0
+        for application in tracker.applications:
+            if "Applied" == application.status:
+                a += 1
+        print(f'Applied            : {a}')
+        ur = 0
+        for application in tracker.applications:
+            if "Under Review" == application.status:
+                ur += 1
+        print(f'Under Review       : {ur}')
+        i = 0
+        for application in tracker.applications:
+            if "Interview" == application.status:
+                i += 1
+        print(f'Interview          : {i}')
+        r = 0
+        for application in tracker.applications:
+            if "Rejected" == application.status:
+                r += 1
+        print(f'Rejected           : {r}')
+        o =0
+        for application in tracker.applications:
+            if "Offer" == application.status:
+                o += 1
+        print(f'Offer              : {o}')
+        print("📈 STATISTICS")
+        print("-"*200)
+        print(f'Interview Rate     :{(float(i)/float(T))*100}%')
+        print(f'Offer Rate         :{(float(o) / float(T)) * 100}%')
+        print(f'Rejection Rate     :{(float(r) / float(T)) * 100}%')
+        print("⏱️ UPCOMING DEADLINE(S)")
+        print("-"*200)
+        today = datetime.date.today()
+        print(f"Today  : {today}")
+        print("-" * 200)
+        deadlines=[]
+        for application in tracker.applications:
+            year, month, day = application.deadline.split("-")
+            deadline = datetime.date(int(year),int(month),int(day))
+            deadlines.append(deadline)
+            if deadline >= today and deadline==min(deadlines):
+               print(f"Company            : {application.company}")
+               print(f"Position           : {application.position}")
+               print(f"Deadline           : {application.deadline}")
+               print("-"*200)
+        print("="*200)
+    except FileNotFoundError:
+        pass
+    print("🗃️🗃️ MAIN MENU")
+    print("-"*200)
+#what does the user want to do
     while True:
         what = input("Choose: (Using number prefix)\n"
                      "1. Add application\n"
@@ -21,10 +80,9 @@ def main():
                      "4. Delete application\n"
                      "5. View application\n"
                      "6. Save application\n"
-                     "7. Saved applications\n"
-                     "8. Sort\n"
-                     "9. Filter\n"
-                     "10. Exit\n"
+                     "7. Sort\n"
+                     "8. Filter\n"
+                     "9. Exit\n"
                      "Your choice: ")
         if what == '1':
             tracker.add_application()
@@ -39,12 +97,10 @@ def main():
         elif what == '6':
             tracker.save_application()
         elif what == '7':
-            tracker.saved_applications()
-        elif what == '8':
             tracker.sort_application()
-        elif what=='9':
+        elif what=='8':
             tracker.filter_application()
-        elif what == '10':
+        elif what == '9':
             print("GOODBYE!!👋")
             break
         else:
@@ -90,20 +146,20 @@ class Tracker:
         return f"{self.applications}"
 
     def add_application(self):
-        a = input("Company: ")
-        b = input("Position: ")
-        c = input("Status: ")
+        a = input("Company: ").title().strip()
+        b = input("Position: ").title().strip()
+        c = input("Status: ").title().strip()
         e = input("Deadline(yyyy-mm-dd): ")
         while True:
             try:
                year, month, day = e.split("-")
                if datetime.date(int(year), int(month), int(day)):
-                 break
+                  break
                else:
-                e = input("Deadline(yyyy-mm-dd): ")
+                  e = input("Deadline(yyyy-mm-dd): ")
             except ValueError:
-                e = input("Deadline(yyyy-mm-dd): ")
-        f = input("location: ")
+                  e = input("Deadline(yyyy-mm-dd): ")
+        f = input("location: ").title().strip()
         g = input("job_link: ")
         while True:
             if validators.url(g):
@@ -133,12 +189,12 @@ class Tracker:
                   "2. Position\n"
                   "Choose: ")
             if search =="1":
-                pany = input("Company name: ")
+                pany = input("Company name: ").title().strip()
                 for application in self.applications:
                     if pany == application.company:
                        print(application)
             elif search =="2":
-                pos = input("Position: ")
+                pos = input("Position: ").title().strip()
                 for application in self.applications:
                     if pos == application.position:
                         print(application)
@@ -147,7 +203,7 @@ class Tracker:
         if self.applications == []:
             print("No applications started")
         else:
-          update = input("What's the Company name of the application you want to update? ")
+          update = input("What's the Company name of the application you want to update? ").title().strip()
           title = input("What do you want to change(by number prefix)? \n"
                       "1. Company\n"
                       "2. Position\n"
@@ -157,7 +213,7 @@ class Tracker:
                       "6. job_link\n"
                       "7. notes\n"
                       "Choose: ")
-          change = input("New info: ")
+          change = input("New info: ").title().strip()
           for application in self.applications:
             if update == application.company:
                if title == "1":
@@ -243,8 +299,6 @@ class Tracker:
                 for application in self.applications:
                    if location==application.location:
                         print(application.company, application.location)
-
-
 if __name__=="__main__":
     main()
 
