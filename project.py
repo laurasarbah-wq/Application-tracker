@@ -23,7 +23,8 @@ def main():
                      "6. Save application\n"
                      "7. Saved applications\n"
                      "8. Sort\n"
-                     "9. Exit\n"
+                     "9. Filter\n"
+                     "10. Exit\n"
                      "Your choice: ")
         if what == '1':
             tracker.add_application()
@@ -41,7 +42,9 @@ def main():
             tracker.saved_applications()
         elif what == '8':
             tracker.sort_application()
-        elif what == '9':
+        elif what=='9':
+            tracker.filter_application()
+        elif what == '10':
             print("GOODBYE!!👋")
             break
         else:
@@ -209,14 +212,37 @@ class Tracker:
                      "1.Deadline\n"
                      "2.Status\n"
                      "Choose: ")
-           for application in self.applications:
-              if sort == "1":
-                print(application.company,"->",application.deadline)
-              elif sort == "2":
-                print(application.company,"->", application.status)
+           if sort == "1":
+               for application in self.applications:
+                  print(application.company,"->",application.deadline)
+           elif sort == "2":
+               for application in self.applications:
+                  print(application.company,"->", application.status)
 
-
-
+    def filter_application(self):
+        if self.applications==[]:
+            print("No applications to filter")
+        else:
+            filter = input("Filter by:\n"
+                           "1. Status\n"
+                           "2. Position\n"
+                           "3. Location\n"
+                           "Choose:\n")
+            if filter == "1":
+                value = input("Filter by: ")
+                for application in self.applications:
+                    if value == application.status:
+                        print(application.company, application.status)
+            elif filter == "2":
+                role = input("Role: ")
+                for application in self.applications:
+                  if role == application.position:
+                        print(application.company, application.position)
+            elif filter == "3":
+                location = input("Location: ")
+                for application in self.applications:
+                   if location==application.location:
+                        print(application.company, application.location)
 
 
 if __name__=="__main__":
