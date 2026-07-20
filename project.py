@@ -74,6 +74,7 @@ def main():
     print("🗃️🗃️ MAIN MENU")
     print("-"*200)
 #what does the user want to do
+    unsaved_changes = False
     while True:
         what = input("Choose: (Using number prefix)\n"
                      "1. Add application\n"
@@ -86,25 +87,34 @@ def main():
                      "8. Filter\n"
                      "9. Exit\n"
                      "Your choice: ")
+
         if what == '1':
-            tracker.add_application()
+           tracker.add_application()
+           unsaved_changes = True
         elif what == '2':
             tracker.search_application()
         elif what == '3':
             tracker.update_application()
+            unsaved_changes = True
         elif what == '4':
             tracker.delete_application()
+            unsaved_changes = True
         elif what == '5':
             tracker.view_application()
         elif what == '6':
             tracker.save_application()
+            unsaved_changes = False
         elif what == '7':
             tracker.sort_application()
         elif what=='8':
             tracker.filter_application()
         elif what == '9':
-            print("GOODBYE!!👋")
-            break
+            if unsaved_changes:
+               print("Changes have not been saved \nApplication can be lost")
+            else:
+               print("GOODBYE!!👋")
+               break
+
         else:
             print("Invalid choice")
 
