@@ -48,7 +48,7 @@ def main():
         print(f'Offer              : {o}')
         print("📈 STATISTICS")
         print("-"*200)
-        print(f'Interview Rate     :{(float(i)/float(T))*100}%')
+        print(f'Interview Rate     :{(float(i) / float(T)) * 100}%')
         print(f'Offer Rate         :{(float(o) / float(T)) * 100}%')
         print(f'Rejection Rate     :{(float(r) / float(T)) * 100}%')
         print("⏱️ UPCOMING DEADLINE(S)")
@@ -89,10 +89,33 @@ def main():
                      "Your choice: ")
 
         if what == '1':
-           tracker.add_application()
-           unsaved_changes = True
+            a = input("Company: ").title().strip()
+            b = input("Position: ").title().strip()
+            c = input("Status: ").title().strip()
+            e = input("Deadline(yyyy-mm-dd): ")
+            while True:
+                try:
+                    year, month, day = e.split("-")
+                    if datetime.date(int(year), int(month), int(day)):
+                        break
+                    else:
+                        e = input("Deadline(yyyy-mm-dd): ")
+                except ValueError:
+                    e = input("Deadline(yyyy-mm-dd): ")
+            f = input("location: ").title().strip()
+            g = input("job_link: ")
+            while True:
+                if validators.url(g):
+                    break
+                else:
+                    g = input("job_link: ")
+            h = input("notes: ")
+
+            app = Application(a, b, c, e, f, g, h)
+            tracker.add_application(app)
+            unsaved_changes = True
         elif what == '2':
-            tracker.search_application()
+            print(tracker.search_application())
         elif what == '3':
             tracker.update_application()
             unsaved_changes = True
@@ -100,7 +123,7 @@ def main():
             tracker.delete_application()
             unsaved_changes = True
         elif what == '5':
-            tracker.view_application()
+            print(tracker.view_application())
         elif what == '6':
             tracker.save_application()
             unsaved_changes = False
@@ -111,10 +134,21 @@ def main():
         elif what == '9':
             if unsaved_changes:
                print("Changes have not been saved \nApplication can be lost")
-            else:
-               print("GOODBYE!!👋")
-               break
+               sure = input("Do you still wish to exit?\n"
+                            "1. Yes\n"
+                            "2. Save and exit\n"
+                            "Choose: ")
+               if sure == "1":
+                   print("GOODBYE!!👋")
+                   break
+               elif sure == "2":
+                   tracker.save_application()
+                   print("GOODBYE!!👋")
+                   break
 
+            else:
+                print("GOODBYE!!👋")
+                break
         else:
             print("Invalid choice")
 
@@ -157,44 +191,21 @@ class Tracker:
     def __str__(self):
         return f"{self.applications}"
 
-    def add_application(self):
-        a = input("Company: ").title().strip()
-        b = input("Position: ").title().strip()
-        c = input("Status: ").title().strip()
-        e = input("Deadline(yyyy-mm-dd): ")
-        while True:
-            try:
-               year, month, day = e.split("-")
-               if datetime.date(int(year), int(month), int(day)):
-                  break
-               else:
-                  e = input("Deadline(yyyy-mm-dd): ")
-            except ValueError:
-                  e = input("Deadline(yyyy-mm-dd): ")
-        f = input("location: ").title().strip()
-        g = input("job_link: ")
-        while True:
-            if validators.url(g):
-               break
-            else:
-                g = input("job_link: ")
-        h = input("notes: ")
-
-        app = Application(a,b,c,e,f,g,h)
-        self.applications.append(app)
+    def add_application(self,x):
+       self.applications.append(x)
 
 
     def view_application(self):
         if self.applications == []:
-            print("No applications started")
+            return "No applications started"
         else:
             for application in self.applications:
-              print(application)
+              return application
 
 
     def search_application(self):
         if self.applications == []:
-            print("No applications started")
+            return "No applications started"
         else:
             search = input("What do you want to search by? \n"
                   "1. Company\n"
@@ -204,12 +215,12 @@ class Tracker:
                 pany = input("Company name: ").title().strip()
                 for application in self.applications:
                     if pany == application.company:
-                       print(application)
+                       return application
             elif search =="2":
                 pos = input("Position: ").title().strip()
                 for application in self.applications:
                     if pos == application.position:
-                        print(application)
+                        return application
 
     def update_application(self):
         if self.applications == []:
