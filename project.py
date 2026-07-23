@@ -117,20 +117,20 @@ def main():
         elif what == '2':
             print(tracker.search_application())
         elif what == '3':
-            tracker.update_application()
+            print(tracker.update_application())
             unsaved_changes = True
         elif what == '4':
-            tracker.delete_application()
+            print(tracker.delete_application())
             unsaved_changes = True
         elif what == '5':
             print(tracker.view_application())
         elif what == '6':
-            tracker.save_application()
+            print(tracker.save_application())
             unsaved_changes = False
         elif what == '7':
-            tracker.sort_application()
+            print(tracker.sort_application())
         elif what=='8':
-            tracker.filter_application()
+            print(tracker.filter_application())
         elif what == '9':
             if unsaved_changes:
                print("Changes have not been saved \nApplication can be lost")
@@ -156,9 +156,9 @@ def main():
 class Application:
     """creates application objects"""
     def __init__(self,company,position,status,deadline,location,job_link,notes):
-        self.company=company
-        self.position=position
-        self.status= status
+        self.company = company
+        self.position = position
+        self.status = status
         self.deadline = deadline
         self.location = location
         self.job_link = job_link
@@ -224,7 +224,7 @@ class Tracker:
 
     def update_application(self):
         if self.applications == []:
-            print("No applications started")
+            return "No applications started"
         else:
           update = input("What's the Company name of the application you want to update? ").title().strip()
           title = input("What do you want to change(by number prefix)? \n"
@@ -253,25 +253,27 @@ class Tracker:
                   application.job_link = change
                elif title == "7":
                   application.notes = change
-            print(self.applications)
+            return self.applications
 
     def delete_application(self):
         if self.applications == []:
-            print("No applications started")
+            return "No applications started"
         else:
             delete = input("What's the Company name of the application you want to delete? ")
             for application in self.applications:
               if delete == application.company:
                 self.applications.remove(application)
+                return self.applications
     def save_application(self):
         if self.applications == []:
-            print("No applications started")
+            return "No applications started"
         else:
             Application = []
             for application in self.applications:
                Application.append(application.Dictionary())
                with open("Application.json","w") as storage:
                   json.dump(Application, storage ,indent = 4)
+            return "Applications saved"
 
     def saved_applications(self):
         with open("Application.json","r") as file:
@@ -282,26 +284,31 @@ class Tracker:
             application["Status"],application["Deadline"],application["location"],
             application["job_link"],application["notes"])
             self.applications.append(saved)
+            return self.applications
 
     def sort_application(self):
         if self. applications==[]:
-           print("No applications to sort")
+           return "No applications to sort"
         else:
+           sorted_list =[]
            sort = input("Sort by:\n"
                      "1.Deadline\n"
                      "2.Status\n"
                      "Choose: ")
            if sort == "1":
                for application in self.applications:
-                  print(application.company,"->",application.deadline)
+                   sorted_list.append(f'{application.company}->{application.deadline}')
+               return sorted_list
            elif sort == "2":
-               for application in self.applications:
-                  print(application.company,"->", application.status)
+               for application in self.application:
+                  sorted_list.append(f'{application.company}->{application.status}')
+               return sorted_list
 
     def filter_application(self):
         if self.applications==[]:
-            print("No applications to filter")
+            return "No applications to filter"
         else:
+            filter_list =[]
             filter = input("Filter by:\n"
                            "1. Status\n"
                            "2. Position\n"
@@ -311,17 +318,20 @@ class Tracker:
                 value = input("Filter by: ").title().strip()
                 for application in self.applications:
                     if value == application.status:
-                        print(application.company, application.status)
+                        filter_list.append(f'{application.company}, {application.status}')
+                return filter_list
             elif filter == "2":
                 role = input("Role: ").title().strip()
                 for application in self.applications:
                   if role == application.position:
-                        print(application.company, application.position)
+                      filter_list.append(f'{application.company}, {application.position}')
+                      return filter_list
             elif filter == "3":
                 location = input("Location: ").title().strip()
                 for application in self.applications:
                    if location==application.location:
-                        print(application.company, application.location)
+                       filter_list.append(f'{application.company}, {application.location}')
+                       return filter_list
 if __name__=="__main__":
     main()
 

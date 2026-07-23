@@ -42,6 +42,82 @@ def test_view_application():
     track.add_application("p")
     assert track.view_application() == "k","p"
 
+def test_search_application(monkeypatch):
+    track = Tracker()
+    assert track.search_application() == "No applications started"
+    k = Application("Google","Intern","Offer","2026-07-23","lop","https://lop.com","lop")
+    l = Application("Amazon", "Intern", "Offer", "2026-07-23", "lop", "https://lop.com", "lop")
+    track.add_application(k)
+    track.add_application(l)
+    se = iter(["1","Google"])
+    monkeypatch.setattr("builtins.input",lambda _:next(se))
+    assert str(track.search_application()) == str(k)
+
+def test_update_application(monkeypatch):
+    track = Tracker()
+    assert track.update_application() == "No applications started"
+    k = Application("Google", "Intern", "Offer", "2026-07-23", "lop", "https://lop.com", "lop")
+    l = Application("Amazon", "Intern", "Offer", "2026-07-23", "lop", "https://lop.com", "lop")
+    track.add_application(k)
+    track.add_application(l)
+    se = iter(["Google","1","Salesforce"])
+    monkeypatch.setattr("builtins.input", lambda _: next(se))
+    assert track.update_application() == [k,l]
+
+def test_delete_application(monkeypatch):
+    track = Tracker()
+    assert track.delete_application() == "No applications started"
+    k = Application("Google", "Intern", "Offer", "2026-07-23", "lop", "https://lop.com", "lop")
+    l = Application("Amazon", "Intern", "Offer", "2026-07-23", "lop", "https://lop.com", "lop")
+    track.add_application(k)
+    track.add_application(l)
+    se = iter(["Google"])
+    monkeypatch.setattr("builtins.input", lambda _: next(se))
+    assert track.delete_application() == [l]
+
+def test_save_applications():
+    track = Tracker()
+    assert track.delete_application() == "No applications started"
+    k = Application("Google", "Intern", "Offer", "2026-07-23", "lop", "https://lop.com", "lop")
+    l = Application("Amazon", "Intern", "Offer", "2026-07-23", "lop", "https://lop.com", "lop")
+    track.add_application(k)
+    track.add_application(l)
+    assert track.save_application() == "Applications saved"
+
+def test_saved_applications():
+    track = Tracker()
+    k = Application("Google", "Intern", "Offer", "2026-07-23", "lop", "https://lop.com", "lop")
+    l = Application("Amazon", "Intern", "Offer", "2026-07-23", "lop", "https://lop.com", "lop")
+    track.add_application(k)
+    track.add_application(l)
+    track.save_application()
+    assert track.saved_applications() == track.applications
+
+def test_sort_applications(monkeypatch):
+    track = Tracker()
+    assert track.sort_application() == "No applications to sort"
+    k = Application("Google", "Intern", "Offer", "2026-07-23", "lop", "https://lop.com", "lop")
+    l = Application("Amazon", "Intern", "Offer", "2026-07-23", "lop", "https://lop.com", "lop")
+    track.add_application(k)
+    track.add_application(l)
+    se = iter(["1"])
+    monkeypatch.setattr("builtins.input", lambda _: next(se))
+    assert str(track.sort_application()) == "['Google->2026-07-23', 'Amazon->2026-07-23']"
+
+def test_filter_application(monkeypatch):
+    track = Tracker()
+    assert track.filter_application() == "No applications to filter"
+    k = Application("Google", "Intern", "Offer", "2026-07-23", "lop", "https://lop.com", "lop")
+    l = Application("Amazon", "Intern", "Offer", "2026-07-23", "lop", "https://lop.com", "lop")
+    track.add_application(k)
+    track.add_application(l)
+    se = iter(["1","Offer"])
+    monkeypatch.setattr("builtins.input", lambda _: next(se))
+    assert str(track.filter_application()) == "['Google, Offer', 'Amazon, Offer']"
+
+
+
+
 
 
 
