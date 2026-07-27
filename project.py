@@ -300,7 +300,7 @@ class Tracker:
                    sorted_list.append(f'{application.company}->{application.deadline}')
                return sorted_list
            elif sort == "2":
-               for application in self.application:
+               for application in self.applications:
                   sorted_list.append(f'{application.company}->{application.status}')
                return sorted_list
 
