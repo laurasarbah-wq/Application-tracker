@@ -7,7 +7,7 @@ and manage their internship and job applications from a single platform.*
 
 ##  Dashboard when no application has been created
 
-![first launch](not%20started.png)
+![first launch](not_started.png)
 
 ## Dashboard when applications have been added
 
