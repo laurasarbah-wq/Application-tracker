@@ -255,12 +255,12 @@ https://github.com/laurasarbah-wq/application-tracker.git
 cd application-tracker
 ```
 
-### Install dependencies:
+### 3. Install dependencies:
 ```bash
 pip install -r requirements.txt
 ```
 
-### Running the Project
+### 4. Running the Project
 #### Run the application using:
 ```bash
 python project.py
