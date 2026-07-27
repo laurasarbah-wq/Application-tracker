@@ -15,20 +15,20 @@ and manage their internship and job applications from a single platform.*
 
 # Table of Contents
 
-- Overview
-- Motivation
-- Features
-- User Workflow
-- Dashboard Design
-- Software Architecture
-- Data Persistence
-- Input Validation
-- Testing
-- Challenges and Lessons Learned
-- Future Improvements
-- Technologies Used
-- Installation
-- Running the Project
+- [Overview](#overview)
+- [Motivation](#motivation)
+- [Features](#features)
+- [User Workflow](#user-workflow)
+- [Dashboard Design](#dashboard-design)
+- [Software Architecture](#software-architecture)
+- [Data Persistence](#data-persistence)
+- [Input Validation](#input-validation)
+- [Testing](#testing)
+- [Challenges and Lessons Learned](#challenges-and-lessons-learned)
+- [Future Improvements](#future-improvements)
+- [Technologies Used](#technologies-used)
+- [Installation](#installation)
+- [Running the Project](#running-the-project)
 
 # Overview
 
@@ -157,7 +157,7 @@ and allows each application to be treated as a single entity throughout the prog
 
 The "Tracker" class manages the collection of application objects.
 Its responsibilities include:
-
+- 
 - Adding applications
 - Viewing applications
 - Searching applications
@@ -245,18 +245,28 @@ while expanding the application's functionality.
 
 # Installation
 
-### Clone the repository:
-git clone <repository-url>
-
-### Navigate into the project directory:
+### 1. Clone the repository:
+```bash
+git clone 
+https://github.com/laurasarbah-wq/application-tracker.git
+```
+### 2. Navigate into the project directory:
+```bash 
 cd application-tracker
+```
 
 ### Install dependencies:
+```bash
 pip install -r requirements.txt
+```
 
 ### Running the Project
 #### Run the application using:
+```bash
 python project.py
+```
 
 #### Run the test suite using:
+```bash
 pytest test_tracker.py
+```
